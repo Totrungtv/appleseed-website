@@ -29,16 +29,31 @@ footer{text-align:center;color:#80758f;font-size:11px;padding:26px 12px;border-t
 .shuffle-deck{height:154px;position:relative;display:flex;align-items:center;justify-content:center;margin:10px auto 4px;max-width:360px}
 .shuffle-back{position:absolute;width:86px;height:132px;border:1px solid #e4c477;border-radius:10px;background:repeating-linear-gradient(45deg,#281b3d 0 5px,#3b2854 5px 7px);box-shadow:0 8px 18px #0008;display:grid;place-items:center;color:#edcf88;font-size:29px}
 .shuffle-back:before{content:"";position:absolute;inset:6px;border:1px solid #d9b76b88;border-radius:6px}
-.shuffle-stage.animating .shuffle-back:nth-child(1){animation:shuffleOne .75s ease-in-out infinite alternate}
-.shuffle-stage.animating .shuffle-back:nth-child(2){animation:shuffleTwo .75s ease-in-out infinite alternate}
-.shuffle-stage.animating .shuffle-back:nth-child(3){animation:shuffleThree .75s ease-in-out infinite alternate}
-.shuffle-stage.animating .shuffle-back:nth-child(4){animation:shuffleFour .75s ease-in-out infinite alternate}
-.shuffle-stage.animating .shuffle-back:nth-child(5){animation:shuffleFive .75s ease-in-out infinite alternate}
-@keyframes shuffleOne{to{transform:translate(-76px,-8px) rotate(-22deg)}}
-@keyframes shuffleTwo{to{transform:translate(-38px,7px) rotate(-10deg)}}
-@keyframes shuffleThree{to{transform:translate(0,-8px) rotate(2deg)}}
-@keyframes shuffleFour{to{transform:translate(38px,7px) rotate(12deg)}}
-@keyframes shuffleFive{to{transform:translate(76px,-8px) rotate(23deg)}}
+.shuffle-stage.animating .shuffle-back{animation-duration:2.8s;animation-timing-function:cubic-bezier(.45,0,.25,1);animation-iteration-count:infinite;animation-direction:alternate;will-change:transform}
+.shuffle-stage.animating .shuffle-back:nth-child(1){animation-name:shuffleOne;--x:-126px;--r:-32deg;animation-delay:-.1s}
+.shuffle-stage.animating .shuffle-back:nth-child(2){animation-name:shuffleTwo;--x:-102px;--r:-25deg;animation-delay:-.35s}
+.shuffle-stage.animating .shuffle-back:nth-child(3){animation-name:shuffleThree;--x:-78px;--r:-18deg;animation-delay:-.6s}
+.shuffle-stage.animating .shuffle-back:nth-child(4){animation-name:shuffleFour;--x:-54px;--r:-11deg;animation-delay:-.85s}
+.shuffle-stage.animating .shuffle-back:nth-child(5){animation-name:shuffleFive;--x:-30px;--r:-5deg;animation-delay:-1.1s}
+.shuffle-stage.animating .shuffle-back:nth-child(6){animation-name:shuffleSix;--x:30px;--r:5deg;animation-delay:-1.35s}
+.shuffle-stage.animating .shuffle-back:nth-child(7){animation-name:shuffleSeven;--x:54px;--r:11deg;animation-delay:-1.6s}
+.shuffle-stage.animating .shuffle-back:nth-child(8){animation-name:shuffleEight;--x:78px;--r:18deg;animation-delay:-1.85s}
+.shuffle-stage.animating .shuffle-back:nth-child(9){animation-name:shuffleNine;--x:102px;--r:25deg;animation-delay:-2.1s}
+.shuffle-stage.animating .shuffle-back:nth-child(10){animation-name:shuffleTen;--x:126px;--r:32deg;animation-delay:-2.35s}
+.shuffle-stage.animating .shuffle-back:nth-child(11){animation-name:shuffleEleven;--x:-88px;--r:-20deg;animation-delay:-.5s}
+.shuffle-stage.animating .shuffle-back:nth-child(12){animation-name:shuffleTwelve;--x:88px;--r:20deg;animation-delay:-1.7s}
+@keyframes shuffleOne{0%,100%{transform:translate(0,0) rotate(0) scale(1)}22%{transform:translate(var(--x),-20px) rotate(var(--r)) scale(1.04)}48%{transform:translate(76px,18px) rotate(24deg) scale(.94)}72%{transform:translate(-42px,-28px) rotate(-14deg) scale(1.02)}}
+@keyframes shuffleTwo{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(var(--x),18px) rotate(var(--r))}48%{transform:translate(95px,-24px) rotate(28deg)}72%{transform:translate(-60px,22px) rotate(-19deg)}}
+@keyframes shuffleThree{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(var(--x),-28px) rotate(var(--r))}48%{transform:translate(60px,28px) rotate(19deg)}72%{transform:translate(-82px,-16px) rotate(-25deg)}}
+@keyframes shuffleFour{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(var(--x),24px) rotate(var(--r))}48%{transform:translate(-92px,-18px) rotate(-27deg)}72%{transform:translate(64px,26px) rotate(18deg)}}
+@keyframes shuffleFive{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(var(--x),-30px) rotate(var(--r))}48%{transform:translate(-66px,25px) rotate(-20deg)}72%{transform:translate(88px,-22px) rotate(26deg)}}
+@keyframes shuffleSix{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(var(--x),24px) rotate(var(--r))}48%{transform:translate(84px,-20px) rotate(25deg)}72%{transform:translate(-72px,25px) rotate(-22deg)}}
+@keyframes shuffleSeven{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(var(--x),-24px) rotate(var(--r))}48%{transform:translate(-90px,20px) rotate(-26deg)}72%{transform:translate(58px,-28px) rotate(18deg)}}
+@keyframes shuffleEight{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(var(--x),28px) rotate(var(--r))}48%{transform:translate(-72px,-24px) rotate(-21deg)}72%{transform:translate(96px,18px) rotate(28deg)}}
+@keyframes shuffleNine{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(var(--x),-18px) rotate(var(--r))}48%{transform:translate(72px,24px) rotate(22deg)}72%{transform:translate(-96px,-20px) rotate(-28deg)}}
+@keyframes shuffleTen{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(var(--x),22px) rotate(var(--r))}48%{transform:translate(-82px,-26px) rotate(-24deg)}72%{transform:translate(70px,24px) rotate(21deg)}}
+@keyframes shuffleEleven{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(var(--x),-26px) rotate(var(--r))}48%{transform:translate(100px,22px) rotate(30deg)}72%{transform:translate(-78px,-22px) rotate(-23deg)}}
+@keyframes shuffleTwelve{0%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(var(--x),26px) rotate(var(--r))}48%{transform:translate(-100px,-22px) rotate(-30deg)}72%{transform:translate(80px,22px) rotate(24deg)}}
 @keyframes stageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .selection-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;text-align:left;margin:18px 0 12px}
 .selection-count{color:var(--gold2);font-weight:850;font-size:13px}
@@ -104,7 +119,7 @@ footer{text-align:center;color:#80758f;font-size:11px;padding:26px 12px;border-t
 <div class="shuffle-stage" id="shuffleStage" aria-live="polite">
  <div class="eyebrow">✧ TAROT SHUFFLE ✧</div>
  <h2 id="shuffleTitle" style="margin:8px 0 0;font:500 22px Georgia,serif;color:var(--gold2)">Đang xáo trộn năng lượng</h2>
- <div class="shuffle-deck" aria-hidden="true"><div class="shuffle-back">✧</div><div class="shuffle-back">☾</div><div class="shuffle-back">✦</div><div class="shuffle-back">✧</div><div class="shuffle-back">☽</div></div>
+ <div class="shuffle-deck" aria-hidden="true"><div class="shuffle-back">✧</div><div class="shuffle-back">☾</div><div class="shuffle-back">✦</div><div class="shuffle-back">✧</div><div class="shuffle-back">☽</div><div class="shuffle-back">✦</div><div class="shuffle-back">✧</div><div class="shuffle-back">☾</div><div class="shuffle-back">✥</div><div class="shuffle-back">✧</div><div class="shuffle-back">☽</div><div class="shuffle-back">✦</div></div>
  <div id="pickerArea" style="display:none">
   <div class="selection-head"><div><strong style="font:500 19px Georgia,serif;color:var(--gold2)">Chọn những lá bài của bạn</strong><div class="sub">Hãy chạm vào từng lá úp để tự tay chọn bài</div></div><div class="selection-count" id="selectionCount">Đã chọn 0 / 3</div></div>
   <div class="deck-picker" id="deckPicker" aria-label="Bộ bài Tarot úp"></div>
@@ -181,7 +196,7 @@ $("drawBtn").addEventListener("click",async()=>{
  try{
   await session();
   selectedCards=[];shuffledDeck=shuffle(deck);$("deckPicker").innerHTML="";$("pickerArea").style.display="none";$("shuffleStage").classList.add("show","animating");$("shuffleTitle").textContent="Đang xáo trộn 78 lá bài";$("shuffleStage").scrollIntoView({behavior:"smooth",block:"center"});
-  await new Promise(resolve=>setTimeout(resolve,1900));
+  await new Promise(resolve=>setTimeout(resolve,3400));
   $("shuffleStage").classList.remove("animating");$("shuffleTitle").textContent="Bộ bài đã sẵn sàng";$("pickerArea").style.display="block";cardBacks();updateSelection();
   btn.textContent="✧ BỘ BÀI ĐÃ XÁO ✧";
  }catch(e){status(e.message||"Không thể bắt đầu trải bài.","error");btn.disabled=false;btn.textContent="✧ XÁO BÀI & RÚT BÀI ✧";}
