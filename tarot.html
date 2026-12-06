@@ -106,7 +106,7 @@ $("chatForm").addEventListener("submit",async e=>{
  try{const {data,error}=await sb.functions.invoke("tarot-ai",{body:{action:"ask",reading_id:currentReadingId,question:q,messages:currentMessages}});if(error)throw error;if(!data?.ok)throw new Error(data?.error||"Không thể trả lời.");const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=data.answer;$("chatLog").append(bubble);currentMessages.push({role:"user",content:q},{role:"assistant",content:data.answer});currentMessages=currentMessages.slice(-8);}catch(err){const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=err.message||"Có lỗi, vui lòng thử lại.";$("chatLog").append(bubble);}finally{button.disabled=false;}
 });
 $("newReading").addEventListener("click",()=>{ $("reading").style.display="none"; $("question").focus();window.scrollTo({top:0,behavior:"smooth"});});
-(async()=>{try{await session();await loadHistory();}catch(e){$("history").innerHTML='<div class="empty">Bạn cần đăng nhập thành viên Apple Seed để dùng Tarot AI. <a href="./index.html#memberAuthModal" style="color:#e8ca84;text-decoration:underline">Đăng nhập tại đây</a>.</div>';status(e.message,"info");}})();
+(async()=>{try{await session();await loadHistory();}catch(e){$("history").innerHTML='<div class="empty">Bạn cần đăng nhập thành viên Apple Seed để dùng Tarot AI. <a href="./index.html?member=login&returnTo=tarot" style="color:#e8ca84;text-decoration:underline">Đăng nhập tại đây</a>.</div>';status(e.message,"info");}})();
 })();
 </script>
 </body>
