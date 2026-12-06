@@ -22,6 +22,66 @@ main{max-width:1180px;margin:auto;padding:42px 22px 70px}.hero{text-align:center
 footer{text-align:center;color:#80758f;font-size:11px;padding:26px 12px;border-top:1px solid #ffffff12;line-height:1.7}
 @media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.spread-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){main{padding:22px 13px 45px}.panel{padding:17px;border-radius:16px}.hero{padding:22px 4px 26px}.hero p{font-size:13px}.side{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card-face{min-height:172px}.chat-row{flex-direction:column}.chat-row button{width:100%}.nav{padding:0 14px}}
+
+/* Interactive shuffle, card selection and AI reading states */
+.shuffle-stage{display:none;margin-top:18px;padding:20px;border:1px solid #4c3c60;border-radius:16px;background:radial-gradient(ellipse at 50% 0%,#3b2856,#151021 72%);text-align:center;overflow:hidden}
+.shuffle-stage.show{display:block;animation:stageIn .45s ease both}
+.shuffle-deck{height:154px;position:relative;display:flex;align-items:center;justify-content:center;margin:10px auto 4px;max-width:360px}
+.shuffle-back{position:absolute;width:86px;height:132px;border:1px solid #e4c477;border-radius:10px;background:repeating-linear-gradient(45deg,#281b3d 0 5px,#3b2854 5px 7px);box-shadow:0 8px 18px #0008;display:grid;place-items:center;color:#edcf88;font-size:29px}
+.shuffle-back:before{content:"";position:absolute;inset:6px;border:1px solid #d9b76b88;border-radius:6px}
+.shuffle-stage.animating .shuffle-back:nth-child(1){animation:shuffleOne .75s ease-in-out infinite alternate}
+.shuffle-stage.animating .shuffle-back:nth-child(2){animation:shuffleTwo .75s ease-in-out infinite alternate}
+.shuffle-stage.animating .shuffle-back:nth-child(3){animation:shuffleThree .75s ease-in-out infinite alternate}
+.shuffle-stage.animating .shuffle-back:nth-child(4){animation:shuffleFour .75s ease-in-out infinite alternate}
+.shuffle-stage.animating .shuffle-back:nth-child(5){animation:shuffleFive .75s ease-in-out infinite alternate}
+@keyframes shuffleOne{to{transform:translate(-76px,-8px) rotate(-22deg)}}
+@keyframes shuffleTwo{to{transform:translate(-38px,7px) rotate(-10deg)}}
+@keyframes shuffleThree{to{transform:translate(0,-8px) rotate(2deg)}}
+@keyframes shuffleFour{to{transform:translate(38px,7px) rotate(12deg)}}
+@keyframes shuffleFive{to{transform:translate(76px,-8px) rotate(23deg)}}
+@keyframes stageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.selection-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;text-align:left;margin:18px 0 12px}
+.selection-count{color:var(--gold2);font-weight:850;font-size:13px}
+.deck-picker{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.pick-card{aspect-ratio: .66;border:1px solid #9e7a43;border-radius:8px;padding:4px;background:linear-gradient(145deg,#49315f,#21152f 60%,#392449);color:#e8cc8a;cursor:pointer;position:relative;box-shadow:0 4px 10px #0005;transition:transform .2s,border-color .2s,box-shadow .2s;min-width:0}
+.pick-card:before{content:"";position:absolute;inset:4px;border:1px solid #d9b76b77;border-radius:5px;background:repeating-linear-gradient(45deg,transparent 0 5px,#d9b76b12 5px 6px)}
+.pick-card:after{content:"✧";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(16px,2vw,27px);text-shadow:0 0 12px #f0d89488}
+.pick-card:hover{transform:translateY(-5px);border-color:#f5dc9c;box-shadow:0 9px 18px #0008}
+.pick-card.selected{border:2px solid #f6d98e;background:linear-gradient(145deg,#8c6a3b,#48304e);box-shadow:0 0 0 2px #d9b76b33,0 0 20px #d9b76b55;transform:translateY(-7px)}
+.pick-card.selected:after{content:"✓";font-size:20px;color:#fff4cc}
+.pick-card:disabled{cursor:default;opacity:.65}
+.selection-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.btn.gold-outline{background:#2a203b;color:var(--gold2);border:1px solid var(--gold)}
+.btn.gold-outline:disabled{opacity:.45}
+#selectionHint{color:var(--muted);font-size:12px;margin-top:10px}
+.loading-screen{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;background:#090611ed;backdrop-filter:blur(12px)}
+.loading-screen.show{display:flex;animation:fadeIn .3s ease both}
+.loading-card{width:min(440px,100%);padding:30px 24px;text-align:center;border:1px solid #80653e;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#3a2854,#171123 70%);box-shadow:0 24px 90px #000b}
+.loading-orbit{width:112px;height:112px;margin:0 auto 20px;border:1px solid #d9b76b66;border-radius:50%;position:relative;display:grid;place-items:center;color:var(--gold2);font-size:38px;animation:orbitGlow 2s ease-in-out infinite}
+.loading-orbit:before,.loading-orbit:after{content:"";position:absolute;inset:8px;border:2px solid transparent;border-top-color:#f0d894;border-right-color:#9b7be5;border-radius:50%;animation:spin 1.3s linear infinite}
+.loading-orbit:after{inset:-7px;border-top-color:#9b7be5;border-right-color:transparent;border-bottom-color:#d9b76b;animation:spin 2.2s linear infinite reverse}
+.loading-card h2{font:500 25px Georgia,serif;color:var(--gold2);margin:0 0 9px}
+.loading-card p{font-size:13px;color:var(--muted);line-height:1.65;min-height:42px}
+.loading-progress{height:4px;background:#ffffff1c;border-radius:9px;overflow:hidden;margin:18px 0 8px}
+.loading-progress span{display:block;height:100%;width:30%;border-radius:9px;background:linear-gradient(90deg,#9b7be5,#f0d894);animation:progressFlow 2s ease-in-out infinite}
+.loading-steps{font-size:10px;color:#a99ebc;letter-spacing:.08em}
+.completion-mark{display:none;width:64px;height:64px;border:1px solid #d9b76b;border-radius:50%;margin:0 auto 17px;place-items:center;color:#f2dca2;font-size:31px;animation:pop .5s cubic-bezier(.2,1.5,.5,1) both}
+.loading-card.done .loading-orbit{display:none}
+.loading-card.done .completion-mark{display:grid}
+.loading-card.done .loading-progress{display:none}
+.loading-card.done .loading-steps{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes orbitGlow{50%{box-shadow:0 0 32px #d9b76b35}}
+@keyframes progressFlow{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+#reading{transition:opacity .45s,transform .45s}
+#reading.reveal-result{animation:resultReveal .7s ease both}
+@keyframes resultReveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){.deck-picker{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:560px){.deck-picker{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.pick-card{border-radius:6px}.shuffle-stage{padding:14px}.shuffle-back{width:72px;height:112px}}
+@media(prefers-reduced-motion:reduce){.shuffle-stage.animating .shuffle-back,.loading-orbit,.loading-orbit:before,.loading-orbit:after,.loading-progress span{animation:none!important}.pick-card,.loading-screen,#reading{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -41,6 +101,17 @@ footer{text-align:center;color:#80758f;font-size:11px;padding:26px 12px;border-t
 <button class="btn primary" id="drawBtn">✧ XÁO BÀI & RÚT BÀI ✧</button>
 <div class="hint">Bài được xáo ngẫu nhiên ngay trên trình duyệt. AI chỉ diễn giải những lá đã rút, không tự ý thay đổi kết quả.</div>
 <div class="status" id="status" role="status"></div>
+<div class="shuffle-stage" id="shuffleStage" aria-live="polite">
+ <div class="eyebrow">✧ TAROT SHUFFLE ✧</div>
+ <h2 id="shuffleTitle" style="margin:8px 0 0;font:500 22px Georgia,serif;color:var(--gold2)">Đang xáo trộn năng lượng</h2>
+ <div class="shuffle-deck" aria-hidden="true"><div class="shuffle-back">✧</div><div class="shuffle-back">☾</div><div class="shuffle-back">✦</div><div class="shuffle-back">✧</div><div class="shuffle-back">☽</div></div>
+ <div id="pickerArea" style="display:none">
+  <div class="selection-head"><div><strong style="font:500 19px Georgia,serif;color:var(--gold2)">Chọn những lá bài của bạn</strong><div class="sub">Hãy chạm vào từng lá úp để tự tay chọn bài</div></div><div class="selection-count" id="selectionCount">Đã chọn 0 / 3</div></div>
+  <div class="deck-picker" id="deckPicker" aria-label="Bộ bài Tarot úp"></div>
+  <div id="selectionHint">Tập trung vào câu hỏi và chọn số lá bài theo kiểu trải đã chọn.</div>
+  <div class="selection-actions"><button class="btn gold-outline" id="clearSelection" type="button">Chọn lại</button><button class="btn primary" id="confirmSelection" type="button" disabled style="width:auto;margin:0">✧ XÁC NHẬN LÁ BÀI ✧</button></div>
+ </div>
+</div>
 </section>
 <aside class="side">
 <section class="panel"><h2>Tarot Library</h2><div class="sub">Bộ bài Rider–Waite–Smith kinh điển với 78 lá.</div><div class="mini-stat"><span>Major Arcana</span><strong>22 lá</strong></div><div class="mini-stat"><span>Minor Arcana</span><strong>56 lá</strong></div><div class="mini-stat"><span>Chiều bài</span><strong>Xuôi & Ngược</strong></div><div class="mini-stat"><span>AI Reader</span><strong>Phân tích theo ngữ cảnh</strong></div></section>
@@ -54,6 +125,14 @@ footer{text-align:center;color:#80758f;font-size:11px;padding:26px 12px;border-t
 <div class="chat" id="followup"><h3>Hỏi sâu hơn về trải bài này</h3><div class="sub">Bạn có thể hỏi thêm để làm rõ một lá bài hoặc một khía cạnh của câu chuyện.</div><div id="chatLog" class="chat-log"></div><form id="chatForm" class="chat-row"><input id="chatInput" maxlength="1000" placeholder="Hỏi thêm về trải bài này…" required><button class="btn ghost" type="submit">Gửi câu hỏi</button></form></div>
 </section>
 </main>
+<div class="loading-screen" id="loadingScreen" role="dialog" aria-modal="true" aria-labelledby="loadingTitle">
+ <div class="loading-card" id="loadingCard">
+  <div class="loading-orbit">✦</div><div class="completion-mark">✓</div>
+  <h2 id="loadingTitle">Đang kết nối thông điệp</h2>
+  <p id="loadingMessage">Các lá bài đang được mở ra. Tarot AI đang phân tích câu hỏi và sự liên kết giữa chúng.</p>
+  <div class="loading-progress"><span></span></div><div class="loading-steps" id="loadingSteps">ĐANG PHÂN TÍCH · XIN ĐỢI MỘT CHÚT</div>
+ </div>
+</div>
 <footer>APPLE SEED TAROT AI · Tarot là công cụ chiêm nghiệm và khám phá góc nhìn, không phải lời tiên đoán chắc chắn hay sự thay thế cho quyết định thực tế.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase-config.js"></script>
@@ -82,7 +161,15 @@ function clearStatus(){const el=$("status");el.className="status";el.textContent
 function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderText(el,text){el.textContent=text||"";}
 function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[x[i],x[j]]=[x[j],x[i]];}return x;}
-function pickCards(){const count=positions[selectedSpread].length;return shuffle(deck).slice(0,count).map((card,i)=>({...card,orientation:crypto.getRandomValues(new Uint8Array(1))[0]<30?"reversed":"upright",position:positions[selectedSpread][i]}));}
+let shuffledDeck=[],selectedCards=[];
+function pickCards(){return selectedCards.map((card,i)=>({...card,orientation:crypto.getRandomValues(new Uint8Array(1))[0]<30?"reversed":"upright",position:positions[selectedSpread][i]}));}
+function cardBacks(){const root=$("deckPicker");root.innerHTML=shuffledDeck.map((card,i)=>'<button type="button" class="pick-card" data-card-index="'+i+'" aria-label="Chọn lá bài số '+(i+1)+'" title="Chọn lá bài"></button>').join("");root.querySelectorAll(".pick-card").forEach(button=>button.addEventListener("click",()=>toggleCard(Number(button.dataset.cardIndex),button)));}
+function updateSelection(){const needed=positions[selectedSpread].length;$("selectionCount").textContent="Đã chọn "+selectedCards.length+" / "+needed;$("confirmSelection").disabled=selectedCards.length!==needed;$("selectionHint").textContent=selectedCards.length===needed?"Bạn đã chọn đủ bài. Nhấn xác nhận để bắt đầu phần luận giải.":"Còn cần chọn "+(needed-selectedCards.length)+" lá nữa. Bạn có thể chọn lại trước khi xác nhận.";}
+function toggleCard(index,button){if(button.classList.contains("selected")){const selectedIndex=selectedCards.findIndex(c=>c.id===shuffledDeck[index].id);if(selectedIndex>=0)selectedCards.splice(selectedIndex,1);button.classList.remove("selected");button.setAttribute("aria-pressed","false");}else{if(selectedCards.length>=positions[selectedSpread].length)return;selectedCards.push(shuffledDeck[index]);button.classList.add("selected");button.setAttribute("aria-pressed","true");}updateSelection();}
+function showLoading(){const screen=$("loadingScreen"),card=$("loadingCard");card.classList.remove("done");$("loadingTitle").textContent="Đang kết nối thông điệp";$("loadingMessage").textContent="Các lá bài đang được mở ra. Tarot AI đang phân tích câu hỏi và sự liên kết giữa chúng.";$("loadingSteps").textContent="ĐANG PHÂN TÍCH · XIN ĐỢI MỘT CHÚT";screen.classList.add("show");}
+function finishLoading(){const card=$("loadingCard");card.classList.add("done");$("loadingTitle").textContent="Thông điệp đã sẵn sàng";$("loadingMessage").textContent="Những lá bài đã được kết nối. Phần luận giải dành cho câu hỏi của bạn đã hoàn tất.";$("loadingSteps").textContent="HOÀN TẤT";return new Promise(resolve=>setTimeout(()=>{$("loadingScreen").classList.remove("show");card.classList.remove("done");resolve();},1100));}
+async function startInterpretation(){const question=$("question").value.trim();const btn=$("confirmSelection");if(selectedCards.length!==positions[selectedSpread].length)return;btn.disabled=true;const cards=pickCards();lastCards=cards;currentReadingId=null;currentMessages=[];renderCards(cards);$("reading").style.display="block";$("reading").classList.remove("reveal-result");$("followup").style.display="none";$("chatLog").innerHTML="";renderText($("answerText"),"Tarot AI đang phân tích…");showLoading();try{const {data,error}=await sb.functions.invoke("tarot-ai",{body:{action:"interpret",question,spread_type:selectedSpread,cards}});if(error)throw error;if(!data?.ok)throw new Error(data?.error||"Không thể giải bài.");currentReadingId=data.reading_id;renderText($("answerText"),data.answer);$("followup").style.display="block";await loadHistory();await finishLoading();$("reading").classList.add("reveal-result");$("reading").scrollIntoView({behavior:"smooth",block:"start"});$("shuffleStage").classList.remove("show");$("shuffleStage").classList.remove("animating");}catch(e){$("loadingScreen").classList.remove("show");status(e.message||"Có lỗi khi giải bài. Vui lòng thử lại.","error");renderText($("answerText"),"Chưa thể hoàn tất phần luận giải. Hãy kiểm tra đăng nhập hoặc thử lại.");$("reading").classList.add("reveal-result");$("reading").scrollIntoView({behavior:"smooth",block:"start"});btn.disabled=false;}finally{btn.disabled=false;btn.textContent="✧ XÁC NHẬN LÁ BÀI ✧";}}
+
 function renderCards(cards){$("cards").innerHTML=cards.map((c,i)=>'<article class="tarot-card"><div class="card-face '+(c.orientation==="reversed"?"reversed":"")+'"><div class="card-index">'+String(i+1).padStart(2,"0")+' · '+escapeHtml(c.arcana.toUpperCase())+'</div><div class="card-symbol">'+escapeHtml(c.symbol||'✧')+'</div><div class="card-name">'+escapeHtml(c.name)+'</div></div><div class="card-position">'+escapeHtml(c.position)+'</div><div class="orientation">'+(c.orientation==="reversed"?"↧ Lá ngược":"↥ Lá xuôi")+'</div></article>').join("");}
 async function session(){if(!sb?.auth)throw new Error("Thiếu kết nối Supabase.");const {data,error}=await sb.auth.getSession();if(error)throw error;if(!data.session)throw new Error("Bạn cần đăng nhập tài khoản thành viên Apple Seed để sử dụng Tarot AI và lưu lịch sử.");return data.session;}
 async function loadHistory(){try{await session();const {data,error}=await sb.from("tarot_readings").select("id,question,spread_type,created_at,cards,interpretation").order("created_at",{ascending:false}).limit(12);if(error)throw error;const root=$("history");if(!data?.length){root.innerHTML='<div class="empty">Chưa có phiên trải bài nào. Hãy bắt đầu với một câu hỏi của bạn.</div>';return;}root.innerHTML=data.map(r=>'<button class="history-item" data-id="'+escapeHtml(r.id)+'"><strong>'+escapeHtml(r.question)+'</strong><small>'+escapeHtml(spreadNames[r.spread_type]||"Tarot")+' · '+new Date(r.created_at).toLocaleString("vi-VN")+'</small></button>').join("");root.querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>openHistory(data.find(r=>r.id===b.dataset.id))));}catch(e){$("history").innerHTML='<div class="empty">Vui lòng đăng nhập thành viên để xem lịch sử Tarot.</div>';}}
@@ -92,20 +179,22 @@ $("drawBtn").addEventListener("click",async()=>{
  const question=$("question").value.trim();if(!question){status("Bạn hãy nhập câu hỏi trước khi rút bài.","error");$("question").focus();return;}
  const btn=$("drawBtn");btn.disabled=true;btn.textContent="ĐANG XÁO BÀI…";clearStatus();
  try{
-  await session();lastCards=pickCards();currentReadingId=null;currentMessages=[];renderCards(lastCards);$("reading").style.display="block";$("followup").style.display="none";$("chatLog").innerHTML="";renderText($("answerText"),"Tarot AI đang kết nối các lá bài và phân tích câu hỏi của bạn…");$("reading").scrollIntoView({behavior:"smooth",block:"start"});
-  const {data,error}=await sb.functions.invoke("tarot-ai",{body:{action:"interpret",question,spread_type:selectedSpread,cards:lastCards}});
-  if(error)throw error;if(!data?.ok)throw new Error(data?.error||"Không thể giải bài.");
-  currentReadingId=data.reading_id;renderText($("answerText"),data.answer);$("followup").style.display="block";await loadHistory();
- }catch(e){status(e.message||"Có lỗi khi trải bài. Vui lòng thử lại.","error");renderText($("answerText"),"Chưa thể hoàn tất phần luận giải. Hãy kiểm tra đăng nhập hoặc thử lại.");}
- finally{btn.disabled=false;btn.textContent="✧ XÁO BÀI & RÚT BÀI ✧";}
+  await session();
+  selectedCards=[];shuffledDeck=shuffle(deck);$("deckPicker").innerHTML="";$("pickerArea").style.display="none";$("shuffleStage").classList.add("show","animating");$("shuffleTitle").textContent="Đang xáo trộn 78 lá bài";$("shuffleStage").scrollIntoView({behavior:"smooth",block:"center"});
+  await new Promise(resolve=>setTimeout(resolve,1900));
+  $("shuffleStage").classList.remove("animating");$("shuffleTitle").textContent="Bộ bài đã sẵn sàng";$("pickerArea").style.display="block";cardBacks();updateSelection();
+  btn.textContent="✧ BỘ BÀI ĐÃ XÁO ✧";
+ }catch(e){status(e.message||"Không thể bắt đầu trải bài.","error");btn.disabled=false;btn.textContent="✧ XÁO BÀI & RÚT BÀI ✧";}
 });
+$("clearSelection").addEventListener("click",()=>{selectedCards=[];cardBacks();updateSelection();});
+$("confirmSelection").addEventListener("click",startInterpretation);
 $("chatForm").addEventListener("submit",async e=>{
  e.preventDefault();const q=$("chatInput").value.trim();if(!q||!currentReadingId)return;
  const input=$("chatInput"),button=$("chatForm").querySelector("button");button.disabled=true;input.value="";
  const userBubble=document.createElement("div");userBubble.className="bubble user";userBubble.textContent=q;$("chatLog").append(userBubble);
  try{const {data,error}=await sb.functions.invoke("tarot-ai",{body:{action:"ask",reading_id:currentReadingId,question:q,messages:currentMessages}});if(error)throw error;if(!data?.ok)throw new Error(data?.error||"Không thể trả lời.");const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=data.answer;$("chatLog").append(bubble);currentMessages.push({role:"user",content:q},{role:"assistant",content:data.answer});currentMessages=currentMessages.slice(-8);}catch(err){const bubble=document.createElement("div");bubble.className="bubble";bubble.textContent=err.message||"Có lỗi, vui lòng thử lại.";$("chatLog").append(bubble);}finally{button.disabled=false;}
 });
-$("newReading").addEventListener("click",()=>{ $("reading").style.display="none"; $("question").focus();window.scrollTo({top:0,behavior:"smooth"});});
+$("newReading").addEventListener("click",()=>{ $("reading").style.display="none";$("shuffleStage").classList.remove("show","animating");$("pickerArea").style.display="none";$("drawBtn").disabled=false;$("drawBtn").textContent="✧ XÁO BÀI & RÚT BÀI ✧";selectedCards=[];$("question").focus();window.scrollTo({top:0,behavior:"smooth"});});
 (async()=>{try{await session();await loadHistory();}catch(e){$("history").innerHTML='<div class="empty">Bạn cần đăng nhập thành viên Apple Seed để dùng Tarot AI. <a href="./index.html?member=login&returnTo=tarot" style="color:#e8ca84;text-decoration:underline">Đăng nhập tại đây</a>.</div>';status(e.message,"info");}})();
 })();
 </script>
