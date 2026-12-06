@@ -2800,6 +2800,8 @@ html,body{background:var(--apple-seed-page-bg)!important;color:var(--apple-seed-
       (signup?document.getElementById('memberHomeSignupName'):document.getElementById('memberHomeLoginEmail'))?.focus();
     },50);
   };
+  const memberIntent=new URLSearchParams(window.location.search).get('member');
+  if(memberIntent==='login'||memberIntent==='signup') open(memberIntent==='signup');
   const close=()=>{
     modal.classList.remove('open');
     clearStatus();
@@ -2840,6 +2842,10 @@ html,body{background:var(--apple-seed-page-bg)!important;color:var(--apple-seed-
       );
       close();
       await refresh();
+      if(new URLSearchParams(window.location.search).get('returnTo')==='tarot'){
+        window.location.href='./tarot.html';
+        return;
+      }
     }catch(x){
       showStatus(x.message||'Đăng nhập không thành công.');
     }
