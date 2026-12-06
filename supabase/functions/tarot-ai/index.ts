@@ -94,6 +94,7 @@ Deno.serve(async (req: Request) => {
         name: String(card?.name || "").slice(0, 80),
         arcana: String(card?.arcana || "").slice(0, 40),
         suit: String(card?.suit || "").slice(0, 40),
+        symbol: String(card?.symbol || "✧").slice(0, 8),
         orientation: card?.orientation === "reversed" ? "reversed" : "upright",
         position: String(card?.position || "").slice(0, 100),
         meaning: String(card?.meaning || "").slice(0, 500)
